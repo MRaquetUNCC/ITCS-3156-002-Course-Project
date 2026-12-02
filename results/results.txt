@@ -1,6 +1,6 @@
 Raw rows: 36017 | uploaders: 40 | 2019-10-02 to 2026-11-28
 Uploaders kept: 32, dropped (no stable identity): 8
-Modelling rows (ranked 2s/3s, after burn-in): 15239 | 2s: 8798 | 3s: 6441 | uploaders: 32 | win rate 0.511
+Modelling rows: 15239 | 2s: 8798 | 3s: 6441 | win rate 0.511
 
 Feature summary:
                            mean      std   min     50%      max
@@ -20,28 +20,22 @@ gis          coef=-0.0091 (OR=0.991)  95% CI OR [0.984, 0.998]  p=0.009
 log_fam      coef=-0.0329 (OR=0.968)  95% CI OR [0.950, 0.985]  p=0.000
 is_3v3       coef=-0.0077 (OR=0.992)  95% CI OR [0.923, 1.067]  p=0.835
 prev_result  coef=-0.0146 (OR=0.985)  95% CI OR [0.957, 1.015]  p=0.326
-gis = game number in session (capped 20): OR per extra game; OR^10 = 0.913
 
-== Robustness of the two main effects to the model specification ==
-A full model             gis OR/game=0.9910 (p=0.009) | log_fam OR=0.968 (p=0.000) | skill OR=0.415
-B without skill control  gis OR/game=0.9907 (p=0.008) | log_fam OR=0.968 (p=0.000)
-C plus time trend        gis OR/game=0.9910 (p=0.009) | log_fam OR=0.968 (p=0.000) | skill OR=0.415 | trend OR=0.995 (p=0.930)
-D no skill, plus trend   gis OR/game=0.9907 (p=0.008) | log_fam OR=0.969 (p=0.000) | trend OR=0.996 (p=0.930)
+== Robustness to model specification ==
+full model       gis OR=0.9910 (p=0.009) | log_fam OR=0.968 (p=0.000)
+no skill         gis OR=0.9907 (p=0.008) | log_fam OR=0.968 (p=0.000)
+plus time trend  gis OR=0.9910 (p=0.009) | log_fam OR=0.968 (p=0.000)
 
-== Sensitivity of game-in-session effect to the session gap ==
-gap= 15 min: coef/game=-0.0072  OR=0.993  p=0.092  n=15239
-gap= 30 min: coef/game=-0.0091  OR=0.991  p=0.009  n=15239
-gap= 45 min: coef/game=-0.0098  OR=0.990  p=0.008  n=15239
-gap= 60 min: coef/game=-0.0100  OR=0.990  p=0.007  n=15239
-gap=120 min: coef/game=-0.0072  OR=0.993  p=0.041  n=15239
+== Game-in-session effect vs. session gap ==
+gap= 15 min: coef/game=-0.0072  OR=0.993  p=0.092
+gap= 30 min: coef/game=-0.0091  OR=0.991  p=0.009
+gap= 45 min: coef/game=-0.0098  OR=0.990  p=0.008
+gap= 60 min: coef/game=-0.0100  OR=0.990  p=0.007
+gap=120 min: coef/game=-0.0072  OR=0.993  p=0.041
 
-== Models: train n=12203, test n=3036 (last 20% of each player's matches) ==
+== Models: train n=12203, test n=3036 ==
 Test win rate 0.505; majority-class accuracy 0.505
-Logistic Regression  AUC=0.516 [0.498,0.537]  acc=0.509  logloss=0.6931  brier=0.2500  cvAUC=0.517  {'logisticregression__C': 0.01}
-Random Forest        AUC=0.518 [0.497,0.541]  acc=0.514  logloss=0.6933  brier=0.2501  cvAUC=0.510  {'max_depth': 4, 'min_samples_leaf': 20}
-Gradient Boosting    AUC=0.505 [0.486,0.525]  acc=0.505  logloss=0.6938  brier=0.2503  cvAUC=0.509  {'learning_rate': 0.03, 'max_depth': 2, 'min_samples_leaf': 50}
-Skill-only baseline  AUC=0.495  acc=0.504  logloss=0.6942
+Logistic Regression  AUC=0.516  acc=0.509  logloss=0.6931  cvAUC=0.517
+Random Forest        AUC=0.518  acc=0.514  logloss=0.6933  cvAUC=0.510
+Gradient Boosting    AUC=0.505  acc=0.505  logloss=0.6938  cvAUC=0.509
 Constant (train rate) logloss=0.6932
-
-LR coefficients (standardised): {"fam_min": -0.055, "skill": -0.053, "session_minutes_before": -0.05, "prev_result": -0.016, "is_3v3": -0.016, "streak": -0.0, "fam_max": 0.004, "fam_mean": 0.025, "game_in_session": 0.025}
-RF permutation importance (AUC drop): {"fam_mean": -0.007, "skill": -0.0047, "streak": -0.0013, "prev_result": -0.0001, "is_3v3": 0.0002, "fam_max": 0.0013, "game_in_session": 0.0028, "session_minutes_before": 0.0039, "fam_min": 0.0062}
