@@ -6,10 +6,10 @@ Matthew Raquet
 Can machine learning predict who wins a ranked Rocket League match using only pre-match information?
 
 Files
-- matches.csv - the dataset
+- matches.csv - the dataset - made anonymous incase
 - rl_analysis.py - all analysis and models
 - collect_ballchasing.py - downloads the data but you need a ballchasing API key in BALLCHASING_TOKEN
-- results/ - output text, tables, and figures
+- results - output text and tables
 
 Run
 pip install -r requirements.txt
