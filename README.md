@@ -13,4 +13,4 @@ Files
 
 Run
 pip install -r requirements.txt
-python rl_analysis.py
+python rl_analysis.py --data matches.csv --out results
