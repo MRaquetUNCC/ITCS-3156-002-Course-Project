@@ -1,2 +1,16 @@
-# ITCS-3156-002-Course-Project
-Can Machine Learning predict who wins in a Rocket League game with only pre-game knowledge.
+# Predicting Ranked Rocket League Match Outcomes
+
+ITCS-3156-002 course project
+Matthew Raquet
+
+Can machine learning predict who wins a ranked Rocket League match using only pre-match information?
+
+Files
+- matches.csv - the dataset
+- rl_analysis.py - all analysis and models
+- collect_ballchasing.py - downloads the data but you need a ballchasing API key in BALLCHASING_TOKEN
+- results/ - output text, tables, and figures
+
+Run
+pip install -r requirements.txt
+python rl_analysis.py
