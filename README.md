@@ -12,5 +12,5 @@ Files
 - results - output text and tables
 
 Run
-pip install -r requirements.txt
-python rl_analysis.py --data matches.csv --out results
+- pip install -r requirements.txt
+- python rl_analysis.py --data matches.csv --out results
