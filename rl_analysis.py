@@ -16,8 +16,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from statsmodels.stats.proportion import proportion_confint
 
-GAP = 30        # idle minutes that end a session
-BURN_IN = 50    # skip each uploader's first matches
+GAP = 30
+BURN_IN = 50
 RANKED = ["ranked-doubles", "ranked-standard"]
 FEATURES = ["skill", "game_in_session", "session_minutes_before", "prev_result",
             "streak", "fam_mean", "fam_min", "fam_max", "is_3v3"]
@@ -50,7 +50,6 @@ def uploader_features(g, me, gap):
     g = g.copy()
     n = len(g)
 
-    # which team the uploader was on, and whether they won
     side = []
     for b, o in zip(g.blue, g.orange):
         in_blue, in_orange = any(p in me for p in b), any(p in me for p in o)
@@ -64,18 +63,15 @@ def uploader_features(g, me, gap):
     g["win"] = win
     valid = g.playlist_id.isin(RANKED).values & ~np.isnan(win)
 
-    # sessions
     mins = g.date.diff().dt.total_seconds().div(60).values
     new_session = np.isnan(mins) | (mins > gap)
     sess = np.cumsum(new_session)
     g["session_id"] = sess
     g["game_in_session"] = g.groupby(sess).cumcount() + 1
-    # dates are match end times, so stop at the previous match's end
     start = g.groupby(sess).date.transform("min")
     prev_end = g.groupby(sess).date.shift(1)
     g["session_minutes_before"] = (prev_end - start).dt.total_seconds().div(60).fillna(0)
 
-    # win/loss streak going into each match
     streak, before = 0, np.zeros(n)
     for i in range(n):
         if new_session[i]:
@@ -90,12 +86,10 @@ def uploader_features(g, me, gap):
     g["streak"] = before
     g["prev_result"] = np.sign(before)
 
-    # skill = win rate over previous 50 ranked matches (shift so it excludes this match)
     ranked_results = pd.Series(np.where(valid, win, np.nan), index=g.index).dropna()
     skill = ranked_results.rolling(50, min_periods=20).mean().shift(1)
     g["skill"] = skill.reindex(g.index).ffill().where(valid)
 
-    # how many times the uploader played with each current teammate before
     seen = Counter()
     fam = np.full((n, 3), np.nan)
     for i, (b, o, s) in enumerate(zip(g.blue, g.orange, side)):

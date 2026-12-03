@@ -15,7 +15,6 @@ FIELDS = ["replay_id", "date", "playlist_id", "season", "uploader_id", "uploader
 
 
 def get(session, url, params=None):
-    # retry on rate limits and server errors
     for _ in range(8):
         r = session.get(url, params=params, timeout=60)
         if r.status_code == 200:
@@ -103,7 +102,6 @@ def main():
     session = requests.Session()
     session.headers["Authorization"] = token
 
-    # resume: skip rows already saved
     done = set()
     exists = os.path.exists(args.out)
     if exists:
